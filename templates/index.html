@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Certificate Sender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Smart Certificate Sender</h1>
+        <p class="subtitle">Enter Excel file for Names and Emails and PDF file for certificate </p>
+
+        {% if error %}
+        <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert success">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>PDF file for certificate</label>
+            <input type="file" name="pdf_file" accept=".pdf" required>
+
+            <label>xcel file for Names and Emails</label>
+            <input type="file" name="excel_file" accept=".xlsx" required>
+
+            <label>subject</label>
+            <input type="text" name="subject" value="شهادة حضور" required>
+
+            <label>Email text</label>
+            <textarea name="body_text" rows="8" required>السلام عليكم ورحمة الله وبركاته،
+
+                </textarea>
+
+            <button type="submit">Sending certificates</button>
+        </form>
+
+        {% if report %}
+        <h2>Send Report</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Page</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in report %}
+                <tr>
+                    <td>{{ row.Page }}</td>
+                    <td>{{ row.Name }}</td>
+                    <td>{{ row.Email }}</td>
+                    <td>{{ row.Status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+
+    </div>
+
+</body>
+
+</html>
